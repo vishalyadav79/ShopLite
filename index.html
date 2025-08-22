@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopLite</title>
+
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <h1 class="brand">ShopLite</h1>
+
+            <div class="search-wrap">
+                <input id="search" type="search" placeholder="Search products..." />
+                <select id="category">
+                    <option value="">All categories</option>
+                </select>
+            </div>
+
+            <div class="header-actions">
+                <button id="cartBtn" class="btn">Cart (<span id="cartCount">0</span>)</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="products" class="products-grid"></section>
+
+        <div id="emptyMsg" class="empty-msg" hidden>
+            No products found.
+        </div>
+    </main>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close" id="closeModal">&times;</button>
+            <div class="product-detail">
+                <img id="modalImg" src="" alt="product" />
+                <img src="real.jpg" alt="Classic White T-Shirt">
+                <img src="images/sneakers.png" alt="Running Sneakers">
+                <img src="images/lamp.jpg" alt="Wooden Desk Lamp">
+                <img src="images/earbuds.png" alt="Wireless Earbuds">
+
+                <div class="detail-text">
+                    <h2 id="modalTitle"></h2>
+                    <p id="modalDesc"></p>
+                    <div class="price-row">
+                        <strong id="modalPrice"></strong>
+                        <label>Qty:
+                            <input id="modalQty" type="number" min="1" value="1" />
+                        </label>
+                    </div>
+                    <button id="modalAdd" class="btn primary">Add to cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <aside id="cartSidebar" class="cart-sidebar" aria-hidden="true">
+        <div class="cart-inner">
+            <button id="closeCart" class="close">&times;</button>
+            <h2>Your Cart</h2>
+            <div id="cartItems" class="cart-items"></div>
+            <div class="cart-summary">
+                <div>Subtotal: <strong id="subtotal">₹0</strong></div>
+                <button id="checkoutBtn" class="btn primary full">Checkout</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal" aria-hidden="true">
+        <div class="modal-content small">
+            <button class="close" id="closeCheckout">&times;</button>
+            <h2>Checkout</h2>
+            <form id="checkoutForm" class="checkout-form">
+                <label>
+                    Full name
+                    <input name="name" required />
+                </label>
+                <label>
+                    Email
+                    <input name="email" type="email" required />
+                </label>
+                <label>
+                    Address
+                    <input name="address" required />
+                </label>
+                <label>
+                    City
+                    <input name="city" required />
+                </label>
+                <label>
+                    Pincode
+                    <input name="pincode" required />
+                </label>
+
+                <div class="pay-note">
+                    <small>This is a demo checkout — no real payment taken.</small>
+                </div>
+
+                <button type="submit" class="btn primary full">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Link JavaScript -->
+    <script src="script.js"></script>
+</body>
+
+</html>
